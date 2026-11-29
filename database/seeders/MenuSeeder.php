@@ -42,6 +42,9 @@ class MenuSeeder extends Seeder
                     'karbohidrat' => $k,
                     'lemak' => $l,
                     'is_active' => true,
+                    'is_unggulan' => in_array($nama, [
+                        'Ayam panggang quinoa', 'Salad tuna alpukat', 'Oatmeal buah berry',
+                    ], true),
                 ]
             );
         }

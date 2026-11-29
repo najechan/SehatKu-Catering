@@ -14,7 +14,7 @@ class Menu extends Model
 
     protected $fillable = [
         'kategori_id', 'nama', 'deskripsi', 'harga', 'kalori',
-        'protein', 'karbohidrat', 'lemak', 'foto_utama', 'is_active',
+        'protein', 'karbohidrat', 'lemak', 'foto_utama', 'is_active', 'is_unggulan',
     ];
 
     protected function casts(): array
@@ -26,6 +26,7 @@ class Menu extends Model
             'karbohidrat' => 'decimal:1',
             'lemak' => 'decimal:1',
             'is_active' => 'boolean',
+            'is_unggulan' => 'boolean',
         ];
     }
 
@@ -47,6 +48,11 @@ class Menu extends Model
     public function scopeAktif(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+        public function scopeUnggulan(Builder $query): Builder
+    {
+        return $query->where('is_unggulan', true);
     }
 
         /** URL foto utama; memakai placeholder jika belum ada foto. */
