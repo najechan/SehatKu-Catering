@@ -1,0 +1,11 @@
+@if (session('sukses'))
+    <div class="mb-4 rounded-md border border-brand-600/30 bg-brand-50 px-4 py-3 text-sm text-brand-700" role="status">
+        {{ session('sukses') }}
+    </div>
+@endif
+
+@if (session('galat'))
+    <div class="mb-4 rounded-md border border-aksen-600/30 bg-aksen-50 px-4 py-3 text-sm text-aksen-700" role="alert">
+        {{ session('galat') }}
+    </div>
+@endif
