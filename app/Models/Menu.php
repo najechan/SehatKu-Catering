@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Support\Rupiah;
 
 class Menu extends Model
 {
@@ -69,5 +70,10 @@ class Menu extends Model
         return Attribute::get(fn () => (int) round(
             $this->protein * 4 + $this->karbohidrat * 4 + $this->lemak * 9
         ));
+    }
+
+        protected function hargaRupiah(): Attribute
+    {
+        return Attribute::get(fn () => Rupiah::format($this->harga));
     }
 }

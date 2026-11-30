@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BerandaController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'beranda')->name('beranda');
+Route::get('/', BerandaController::class)->name('beranda');
