@@ -11,6 +11,7 @@ class BerandaController extends Controller
     {
         $menuUnggulan = Menu::aktif()
             ->unggulan()
+            ->with('kategori')
             ->orderBy('nama')
             ->limit(3)
             ->get();

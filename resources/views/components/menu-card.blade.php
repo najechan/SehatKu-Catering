@@ -5,7 +5,10 @@
          class="aspect-[4/3] w-full object-cover">
 
     <div class="flex flex-1 flex-col gap-3 p-4">
-        <h3 class="font-semibold text-slate-900">{{ $menu->nama }}</h3>
+        <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">{{ $menu->kategori?->nama }}</p>
+            <h3 class="font-semibold text-slate-900">{{ $menu->nama }}</h3>
+        </div>
 
         <div class="flex items-center justify-between text-sm">
             <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">

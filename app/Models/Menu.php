@@ -59,8 +59,29 @@ class Menu extends Model
         return $query->where('is_unggulan', true);
     }
 
+            /** Cari berdasarkan nama. Karakter % dan _ di-escape agar dibaca apa adanya. */
+         public function scopeCari(Builder $query, ?string $kata): Builder
+    {
+        if ($kata === null || $kata === '') {
+            return $query;
+        }
+
+        $aman = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $kata);
+
+        return $query->whereRaw("menu.nama LIKE ? ESCAPE '!'", ['%' . $aman . '%']);
+    }
+
+        public function scopeDiKategori(Builder $query, ?string $slug): Builder
+    {
+        if ($slug === null || $slug === '') {
+            return $query;
+        }
+
+        return $query->whereHas('kategori', fn (Builder $q) => $q->where('slug', $slug));
+    }
+
         /** URL foto utama; memakai placeholder jika belum ada foto. */
-    protected function fotoUrl(): Attribute
+        protected function fotoUrl(): Attribute
     {
         return Attribute::get(fn () => $this->foto_utama
             ? asset('storage/' . $this->foto_utama)
@@ -68,7 +89,7 @@ class Menu extends Model
     }
 
     /** Kalori hasil hitung makro (4/4/9), dipakai untuk peringatan di form admin. */
-    protected function kaloriMakro(): Attribute
+        protected function kaloriMakro(): Attribute
     {
         return Attribute::get(fn () => (int) round(
             $this->protein * 4 + $this->karbohidrat * 4 + $this->lemak * 9
