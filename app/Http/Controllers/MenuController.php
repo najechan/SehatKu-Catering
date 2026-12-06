@@ -30,6 +30,16 @@ class MenuController extends Controller
         return view('menu.index', compact('daftarMenu', 'daftarKategori', 'kata', 'slug'));
     }
 
+        public function show(Menu $menu): View
+    {
+        // Menu nonaktif tidak boleh dibuka lewat tautan langsung.
+        abort_unless($menu->is_active, 404);
+
+        $menu->load(['kategori', 'foto']);
+
+        return view('menu.show', compact('menu'));
+    }
+
     /** Ambil input query sebagai teks aman; parameter array atau kosong menjadi ''. */
     private function teks(mixed $nilai, int $maks): string
     {

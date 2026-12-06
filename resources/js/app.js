@@ -1,1 +1,39 @@
-//
+// Navbar: tombol hamburger membuka dan menutup menu di ponsel.
+document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-nav-toggle]');
+    if (!toggle) return;
+
+    const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (!menu) return;
+
+    menu.classList.toggle('hidden');
+    menu.classList.toggle('flex');
+    toggle.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+});
+
+// Galeri: klik thumbnail mengganti foto utama.
+document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('[data-galeri-thumb]');
+    if (!thumb) return;
+
+    const utama = document.getElementById('foto-utama');
+    if (!utama) return;
+
+    utama.src = thumb.dataset.src;
+    utama.alt = thumb.dataset.alt ?? utama.alt;
+});
+
+// Pengatur jumlah: tombol - dan +.
+document.addEventListener('click', (e) => {
+    const tombol = e.target.closest('[data-stepper]');
+    if (!tombol) return;
+
+    const input = tombol.closest('[data-stepper-group]')?.querySelector('input[type="number"]');
+    if (!input) return;
+
+    const min = Number(input.min || 1);
+    const maks = Number(input.max || 99);
+    const baru = Number(input.value || min) + Number(tombol.dataset.stepper);
+
+    input.value = Math.min(maks, Math.max(min, baru));
+});
