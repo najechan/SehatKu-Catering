@@ -8,9 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Support\Rupiah;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 class Menu extends Model
 {
+    use HasFactory;
     protected $table = 'menu';
 
     protected $fillable = [

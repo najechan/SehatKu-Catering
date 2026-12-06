@@ -32,7 +32,9 @@
             </div>
         </div>
 
-        <img src="{{ asset('images/hero-sehatku.svg') }}" alt="SehatKu Catering" class="w-full rounded-lg">
+       <img src="{{ asset('images/hero-sehatku.webp') }}" alt="Ilustrasi buah, sayur, dan jus segar"
+            width="900" height="752" fetchpriority="high"
+            class="mx-auto w-full max-w-md md:max-w-xl">
     </section>
 
     {{-- Cara memesan --}}

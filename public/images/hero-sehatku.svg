@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="SehatKu Catering">
-  <rect width="480" height="320" rx="16" fill="#f3f6e9"/>
-  <ellipse cx="240" cy="172" rx="110" ry="24" fill="#e4ebc9"/>
-  <path d="M130 170h220a110 90 0 0 1-220 0z" fill="#728a1a"/>
-  <circle cx="200" cy="150" r="28" fill="#c8300f"/>
-  <circle cx="250" cy="140" r="24" fill="#f2b705"/>
-  <path d="M280 150c20-40 60-50 80-40-5 30-40 55-80 40z" fill="#5c7015"/>
-  <text x="240" y="285" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#5c7015">SehatKu Catering</text>
-</svg>
