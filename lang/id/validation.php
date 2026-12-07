@@ -68,6 +68,7 @@ return [
         'aktivitas' => 'tingkat aktivitas',
         'tujuan' => 'tujuan',
         'kategori_id' => 'kategori',
+        'menu_id' => 'menu',
         'deskripsi' => 'deskripsi',
         'harga' => 'harga',
         'kalori' => 'kalori',

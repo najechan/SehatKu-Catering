@@ -1,5 +1,5 @@
 @php
-    $jumlahKeranjang = array_sum(session('keranjang', []));
+        $jumlahKeranjang = count(session(\App\Services\Keranjang::KUNCI, []));
 
     $tautan = [
         ['rute' => 'menu.index', 'pola' => 'menu.*', 'label' => 'Menu'],

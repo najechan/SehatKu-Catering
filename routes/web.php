@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\KalkulatorController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,3 +13,8 @@ Route::get('/menu/{menu}', [MenuController::class, 'show'])->whereNumber('menu')
 
 Route::get('/kalkulator', [KalkulatorController::class, 'index'])->name('kalkulator.index');
 Route::post('/kalkulator', [KalkulatorController::class, 'hitung'])->name('kalkulator.hitung');
+
+Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+Route::post('/keranjang', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+Route::patch('/keranjang/{menu}', [KeranjangController::class, 'ubah'])->whereNumber('menu')->name('keranjang.ubah');
+Route::delete('/keranjang/{menu}', [KeranjangController::class, 'hapus'])->whereNumber('menu')->name('keranjang.hapus');

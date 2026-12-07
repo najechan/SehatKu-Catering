@@ -49,7 +49,7 @@
     @else
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($daftarMenu as $menu)
-                <x-menu-card :menu="$menu" />
+                <x-menu-card :menu="$menu" :keranjang="true" />
             @endforeach
         </div>
 

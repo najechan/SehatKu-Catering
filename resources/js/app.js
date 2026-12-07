@@ -23,7 +23,7 @@ document.addEventListener('click', (e) => {
     utama.alt = thumb.dataset.alt ?? utama.alt;
 });
 
-// Pengatur jumlah: tombol - dan +.
+// Pengatur jumlah: tombol - dan +. Input dengan atribut data-auto-submit mengirim form otomatis.
 document.addEventListener('click', (e) => {
     const tombol = e.target.closest('[data-stepper]');
     if (!tombol) return;
@@ -33,7 +33,13 @@ document.addEventListener('click', (e) => {
 
     const min = Number(input.min || 1);
     const maks = Number(input.max || 99);
-    const baru = Number(input.value || min) + Number(tombol.dataset.stepper);
+    const baru = Math.min(maks, Math.max(min, Number(input.value || min) + Number(tombol.dataset.stepper)));
 
-    input.value = Math.min(maks, Math.max(min, baru));
+    if (baru === Number(input.value)) return;
+
+    input.value = baru;
+
+    if (input.hasAttribute('data-auto-submit')) {
+        input.form?.requestSubmit();
+    }
 });
