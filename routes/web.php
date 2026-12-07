@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KalkulatorController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', BerandaController::class)->name('beranda');
@@ -18,3 +20,9 @@ Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang
 Route::post('/keranjang', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
 Route::patch('/keranjang/{menu}', [KeranjangController::class, 'ubah'])->whereNumber('menu')->name('keranjang.ubah');
 Route::delete('/keranjang/{menu}', [KeranjangController::class, 'hapus'])->whereNumber('menu')->name('keranjang.hapus');
+
+Route::post('/checkout', [CheckoutController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('checkout.store');
+
+Route::get('/pesanan/berhasil', [PesananController::class, 'berhasil'])->name('pesanan.berhasil');

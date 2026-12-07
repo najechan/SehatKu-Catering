@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Support\Rupiah;
+use Illuminate\Support\Carbon;
 
 class Pesanan extends Model
 {
@@ -49,4 +51,29 @@ class Pesanan extends Model
     {
         return self::DAFTAR_STATUS[$this->status] ?? $this->status;
     }
+
+        public static function tanggalAntarPalingCepat(): Carbon
+    {
+        return now()->addDays((int) config('sehatku.min_hari_sebelum_antar'))->startOfDay();
+    }
+
+    public static function tanggalAntarPalingLambat(): Carbon
+    {
+        return now()->addDays((int) config('sehatku.maks_hari_di_muka'))->startOfDay();
+    }
+
+    /** Teks konfirmasi pesanan untuk dikirim ke WhatsApp UMKM (butuh relasi detail.menu). */
+    public function ringkasanWhatsApp(): string
+    {
+        $daftar = $this->detail
+            ->map(fn ($detail) => "- {$detail->menu->nama} x{$detail->jumlah}")
+            ->implode("\n");
+
+        return "Halo, saya {$this->nama_pemesan}.\n"
+            . "Pesanan {$this->kode_pesanan}\n"
+            . "Tanggal antar: {$this->tanggal_antar->translatedFormat('j F Y')}\n"
+            . "{$daftar}\n"
+            . 'Total: ' . Rupiah::format($this->total_harga);
+    }
+
 }

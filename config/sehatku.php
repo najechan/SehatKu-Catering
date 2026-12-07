@@ -10,4 +10,6 @@ return [
     'tentang' => 'Catering sehat harian di Pekanbaru dengan informasi kalori dan gizi di setiap menu.',
     'jam_operasional' => 'Setiap hari, 07.00 - 20.00 WIB',
     'maks_porsi_per_menu' => 20,
+    'min_hari_sebelum_antar' => 1,
+    'maks_hari_di_muka' => 30,
 ];

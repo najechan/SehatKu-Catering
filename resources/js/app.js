@@ -43,3 +43,25 @@ document.addEventListener('click', (e) => {
         input.form?.requestSubmit();
     }
 });
+
+// Form dengan atribut data-kirim-sekali: tombol kirim dinonaktifkan setelah diklik (cegah klik ganda).
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-kirim-sekali')) return;
+
+    form.querySelectorAll('button[type="submit"]').forEach((tombol) => {
+        tombol.dataset.label = tombol.textContent;
+        tombol.disabled = true;
+        tombol.textContent = 'Memproses...';
+    });
+});
+
+// Jika halaman dipulihkan lewat tombol Back, aktifkan lagi tombolnya.
+window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+
+    document.querySelectorAll('form[data-kirim-sekali] button[type="submit"]').forEach((tombol) => {
+        tombol.disabled = false;
+        if (tombol.dataset.label) tombol.textContent = tombol.dataset.label;
+    });
+});
