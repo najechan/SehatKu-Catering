@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KategoriController as AdminKategoriController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\MenuController as AdminMenuController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KalkulatorController;
@@ -54,5 +55,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('kategori', AdminKategoriController::class)
             ->except(['create', 'show'])
             ->parameters(['kategori' => 'kategori']);
+
+        Route::patch('menu/{menu}/status', [AdminMenuController::class, 'ubahStatus'])->name('menu.status');
+        Route::resource('menu', AdminMenuController::class)
+            ->except(['show'])
+            ->parameters(['menu' => 'menu']);
     });
 });

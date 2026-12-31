@@ -13,4 +13,8 @@ return [
     'min_hari_sebelum_antar' => 1,
     'maks_hari_di_muka' => 30,
     'maks_bukti_kb' => 2048,
+    'maks_foto_kb' => 2048,
+    'maks_galeri' => 8,
+    'menu_admin_per_halaman' => (int) env('SEHATKU_MENU_ADMIN_PER_HALAMAN', 10),
+    'toleransi_kalori_persen' => 15,
 ];

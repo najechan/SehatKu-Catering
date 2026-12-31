@@ -17,6 +17,7 @@ return [
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
     'date' => ':attribute bukan tanggal yang valid.',
     'date_format' => ':attribute tidak sesuai dengan format :format.',
+    'decimal' => ':attribute hanya boleh memiliki maksimal :decimal angka di belakang koma.',
     'digits' => ':attribute harus terdiri dari :digits digit.',
     'digits_between' => ':attribute harus terdiri dari :min sampai :max digit.',
     'dimensions' => ':attribute memiliki dimensi gambar yang tidak valid.',

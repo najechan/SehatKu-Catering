@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Support\Rupiah;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use App\Support\Gizi;
 
 class Menu extends Model
 {
@@ -88,11 +88,13 @@ class Menu extends Model
             : asset('images/menu-placeholder.svg'));
     }
 
-    /** Kalori hasil hitung makro (4/4/9), dipakai untuk peringatan di form admin. */
-        protected function kaloriMakro(): Attribute
+        /** Kalori hasil hitung makro (4/4/9), dipakai untuk peringatan di form admin. */
+    protected function kaloriMakro(): Attribute
     {
-        return Attribute::get(fn () => (int) round(
-            $this->protein * 4 + $this->karbohidrat * 4 + $this->lemak * 9
+        return Attribute::get(fn () => Gizi::kaloriDariMakro(
+            (float) $this->protein,
+            (float) $this->karbohidrat,
+            (float) $this->lemak
         ));
     }
 

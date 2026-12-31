@@ -75,3 +75,39 @@ document.addEventListener('submit', (e) => {
         e.preventDefault();
     }
 });
+
+// Form menu admin: petunjuk kalori dari makro (4/4/9) dan peringatan jika selisihnya besar.
+function perbaruiPetunjukGizi(form) {
+    const hint = form.querySelector('[data-gizi-hint]');
+    if (!hint) return;
+
+    const angka = (nama) => parseFloat(String(form.elements[nama]?.value ?? '').replace(',', '.')) || 0;
+
+    const dariMakro = Math.round(angka('protein') * 4 + angka('karbohidrat') * 4 + angka('lemak') * 9);
+    const kalori = angka('kalori');
+    const toleransi = Number(form.dataset.toleransi || 15);
+
+    if (dariMakro === 0) {
+        hint.textContent = 'Isi protein, karbohidrat, dan lemak untuk memeriksa kalori.';
+        hint.classList.remove('text-amber-700');
+        hint.classList.add('text-slate-500');
+        return;
+    }
+
+    const selisih = (Math.abs(kalori - dariMakro) / dariMakro) * 100;
+    const menyimpang = kalori > 0 && selisih > toleransi;
+
+    hint.textContent = `Hitungan dari makro: ${dariMakro} kkal`
+        + (menyimpang ? ` (selisih ${Math.round(selisih)}%, periksa kembali)` : '');
+    hint.classList.toggle('text-amber-700', menyimpang);
+    hint.classList.toggle('text-slate-500', !menyimpang);
+}
+
+document.addEventListener('input', (e) => {
+    const form = e.target.closest?.('form[data-form-gizi]');
+    if (form) perbaruiPetunjukGizi(form);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('form[data-form-gizi]').forEach(perbaruiPetunjukGizi);
+});
