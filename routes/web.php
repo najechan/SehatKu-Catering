@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KalkulatorController;
@@ -34,3 +36,18 @@ Route::post('/pesanan/cek', [PesananController::class, 'verifikasi'])
 Route::post('/pesanan/bukti', [PesananController::class, 'unggahBukti'])
     ->middleware('throttle:10,1')
     ->name('pesanan.bukti');
+
+// Admin: halaman login hanya untuk tamu; semua rute lain wajib login (middleware auth).
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AdminLoginController::class, 'create'])->name('login');
+        Route::post('/login', [AdminLoginController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('login.store');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/', AdminDashboardController::class)->name('dashboard');
+        Route::post('/logout', [AdminLoginController::class, 'destroy'])->name('logout');
+    });
+});
