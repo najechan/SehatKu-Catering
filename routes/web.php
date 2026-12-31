@@ -26,3 +26,11 @@ Route::post('/checkout', [CheckoutController::class, 'store'])
     ->name('checkout.store');
 
 Route::get('/pesanan/berhasil', [PesananController::class, 'berhasil'])->name('pesanan.berhasil');
+
+Route::get('/pesanan/cek', [PesananController::class, 'cek'])->name('pesanan.cek');
+Route::post('/pesanan/cek', [PesananController::class, 'verifikasi'])
+    ->middleware('throttle:cek-pesanan')
+    ->name('pesanan.verifikasi');
+Route::post('/pesanan/bukti', [PesananController::class, 'unggahBukti'])
+    ->middleware('throttle:10,1')
+    ->name('pesanan.bukti');

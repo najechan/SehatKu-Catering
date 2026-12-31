@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Support\Rupiah;
 use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Pesanan extends Model
 {
+    use HasFactory;
+    
     public const MENUNGGU_PEMBAYARAN = 'menunggu_pembayaran';
     public const DIPROSES = 'diproses';
     public const DIANTAR = 'diantar';
@@ -25,6 +28,9 @@ class Pesanan extends Model
 
     /** Status yang dihitung di rekap dapur per tanggal antar. */
     public const STATUS_UNTUK_REKAP = [self::DIPROSES, self::DIANTAR, self::SELESAI];
+
+    /** Urutan tahapan pesanan yang berjalan normal (untuk tampilan status). */
+    public const TAHAPAN = [self::MENUNGGU_PEMBAYARAN, self::DIPROSES, self::DIANTAR, self::SELESAI];
 
     protected $table = 'pesanan';
 
@@ -50,6 +56,11 @@ class Pesanan extends Model
     public function getLabelStatusAttribute(): string
     {
         return self::DAFTAR_STATUS[$this->status] ?? $this->status;
+    }
+
+    public function bisaUnggahBukti(): bool
+    {
+        return $this->status === self::MENUNGGU_PEMBAYARAN;
     }
 
         public static function tanggalAntarPalingCepat(): Carbon

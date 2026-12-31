@@ -12,4 +12,5 @@ return [
     'maks_porsi_per_menu' => 20,
     'min_hari_sebelum_antar' => 1,
     'maks_hari_di_muka' => 30,
+    'maks_bukti_kb' => 2048,
 ];

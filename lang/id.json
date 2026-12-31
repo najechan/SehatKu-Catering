@@ -4,5 +4,12 @@
     "of": "dari",
     "results": "hasil",
     "Pagination Navigation": "Navigasi Halaman",
-    "Go to page :page": "Ke halaman :page"
+    "Go to page :page": "Ke halaman :page",
+    "Unauthorized": "Tidak Diizinkan",
+    "Forbidden": "Dilarang",
+    "Not Found": "Tidak Ditemukan",
+    "Page Expired": "Halaman Kedaluwarsa",
+    "Too Many Requests": "Terlalu Banyak Permintaan",
+    "Server Error": "Kesalahan Server",
+    "Service Unavailable": "Layanan Tidak Tersedia"
 }
