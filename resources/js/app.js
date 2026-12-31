@@ -65,3 +65,13 @@ window.addEventListener('pageshow', (e) => {
         if (tombol.dataset.label) tombol.textContent = tombol.dataset.label;
     });
 });
+
+// Form dengan atribut data-konfirmasi: minta persetujuan sebelum dikirim (misalnya menghapus data).
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-konfirmasi')) return;
+
+    if (!window.confirm(form.dataset.konfirmasi)) {
+        e.preventDefault();
+    }
+});

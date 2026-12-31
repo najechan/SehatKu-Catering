@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\KategoriController as AdminKategoriController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CheckoutController;
@@ -49,5 +50,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::post('/logout', [AdminLoginController::class, 'destroy'])->name('logout');
+
+        Route::resource('kategori', AdminKategoriController::class)
+            ->except(['create', 'show'])
+            ->parameters(['kategori' => 'kategori']);
     });
 });
