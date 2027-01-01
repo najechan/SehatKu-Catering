@@ -26,4 +26,22 @@ class NomorHpTest extends TestCase
     {
         $this->assertSame($harapan, NomorHp::normalisasi($masukan));
     }
+
+    /** @return array<string, array{0: string, 1: string}> */
+    public static function kasusInternasional(): array
+    {
+        return [
+            'bentuk lokal' => ['081234567890', '6281234567890'],
+            'dengan tanda hubung' => ['0812-3456-7890', '6281234567890'],
+            'sudah internasional dengan plus' => ['+62 812-3456-7890', '6281234567890'],
+            'sudah internasional tanpa plus' => ['6281234567890', '6281234567890'],
+            'bukan nomor dibiarkan' => ['abc', 'abc'],
+        ];
+    }
+
+    #[DataProvider('kasusInternasional')]
+    public function test_bentuk_internasional_untuk_tautan_whatsapp(string $masukan, string $harapan): void
+    {
+        $this->assertSame($harapan, NomorHp::internasional($masukan));
+    }
 }

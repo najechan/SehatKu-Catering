@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KategoriController as AdminKategoriController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\MenuController as AdminMenuController;
+use App\Http\Controllers\Admin\PesananController as AdminPesananController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KalkulatorController;
@@ -60,5 +61,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('menu', AdminMenuController::class)
             ->except(['show'])
             ->parameters(['menu' => 'menu']);
+
+        Route::get('pesanan', [AdminPesananController::class, 'index'])->name('pesanan.index');
+        Route::get('pesanan/{pesanan}', [AdminPesananController::class, 'show'])->whereNumber('pesanan')->name('pesanan.show');
+        Route::get('pesanan/{pesanan}/bukti', [AdminPesananController::class, 'bukti'])->whereNumber('pesanan')->name('pesanan.bukti');
+        Route::patch('pesanan/{pesanan}/status', [AdminPesananController::class, 'ubahStatus'])->whereNumber('pesanan')->name('pesanan.status');
     });
 });

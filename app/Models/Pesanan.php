@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Support\Rupiah;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
 class Pesanan extends Model
 {
@@ -39,6 +40,15 @@ class Pesanan extends Model
         'total_harga', 'total_kalori', 'status', 'bukti_bayar',
     ];
 
+    /** Perpindahan status yang diizinkan untuk admin. Selesai dan Dibatalkan bersifat akhir. */
+    public const TRANSISI = [
+        self::MENUNGGU_PEMBAYARAN => [self::DIPROSES, self::DIBATALKAN],
+        self::DIPROSES => [self::MENUNGGU_PEMBAYARAN, self::DIANTAR, self::DIBATALKAN],
+        self::DIANTAR => [self::DIPROSES, self::SELESAI, self::DIBATALKAN],
+        self::SELESAI => [],
+        self::DIBATALKAN => [],
+    ];
+
     protected function casts(): array
     {
         return [
@@ -61,6 +71,37 @@ class Pesanan extends Model
     public function bisaUnggahBukti(): bool
     {
         return $this->status === self::MENUNGGU_PEMBAYARAN;
+    }
+
+     /** @return list<string> */
+    public function statusBerikutnya(): array
+    {
+        return self::TRANSISI[$this->status] ?? [];
+    }
+
+    public function statusAkhir(): bool
+    {
+        return $this->statusBerikutnya() === [];
+    }
+
+    /** Cari berdasarkan kode atau nama pemesan. Karakter % dan _ di-escape agar dibaca apa adanya. */
+    public function scopeCari(Builder $query, ?string $kata): Builder
+    {
+        if ($kata === null || $kata === '') {
+            return $query;
+        }
+
+        $pola = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $kata) . '%';
+
+        return $query->where(function (Builder $q) use ($pola) {
+            $q->whereRaw("pesanan.kode_pesanan LIKE ? ESCAPE '!'", [$pola])
+                ->orWhereRaw("pesanan.nama_pemesan LIKE ? ESCAPE '!'", [$pola]);
+        });
+    }
+
+    public function scopeBerstatus(Builder $query, ?string $status): Builder
+    {
+        return ($status === null || $status === '') ? $query : $query->where('status', $status);
     }
 
         public static function tanggalAntarPalingCepat(): Carbon

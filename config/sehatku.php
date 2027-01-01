@@ -17,4 +17,5 @@ return [
     'maks_galeri' => 8,
     'menu_admin_per_halaman' => (int) env('SEHATKU_MENU_ADMIN_PER_HALAMAN', 10),
     'toleransi_kalori_persen' => 15,
+    'pesanan_per_halaman' => (int) env('SEHATKU_PESANAN_PER_HALAMAN', 10),
 ];
