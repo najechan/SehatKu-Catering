@@ -309,7 +309,13 @@ class MenuAdminTest extends TestCase
     {
         $this->actingAs($this->admin)->post(route('admin.menu.store'), $this->dataMenu());
 
-        $this->get(route('menu.index'))->assertOk()->assertSee('Ayam Panggang Quinoa');
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertViewHas(
+                'daftarMenu',
+                fn ($daftar) => $daftar->total() === 1
+                    && $daftar->getCollection()->first()->nama === 'Ayam Panggang Quinoa'
+            );
     }
 
     // ---------- Validasi data ----------
@@ -581,13 +587,27 @@ class MenuAdminTest extends TestCase
             ->assertSessionHas('sukses');
 
         $this->assertFalse($menu->fresh()->is_active);
-        $this->get(route('menu.index'))->assertOk()->assertDontSee('Menu Uji Status');
+
+        // Yang diperiksa adalah daftar menu yang dikirim ke halaman, bukan teks halaman:
+        // pesan sukses di atas memuat nama menu dan ikut tampil di halaman berikutnya.
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertViewHas('daftarMenu', fn ($daftar) => $daftar->total() === 0)
+            ->assertSee('Menu tidak ditemukan');
+
         $this->get(route('menu.show', $menu))->assertNotFound();
 
         $this->actingAs($this->admin)->patch(route('admin.menu.status', $menu));
 
         $this->assertTrue($menu->fresh()->is_active);
-        $this->get(route('menu.index'))->assertSee('Menu Uji Status');
+
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertViewHas(
+                'daftarMenu',
+                fn ($daftar) => $daftar->total() === 1
+                    && $daftar->getCollection()->first()->is($menu)
+            );
     }
 
     public function test_hapus_menu_tanpa_pesanan_menghapus_data_dan_seluruh_foto(): void
